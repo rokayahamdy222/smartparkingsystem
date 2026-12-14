@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-11-27T20:13:25.108Z",
+  "machine": {
+    "node": "v22.23.5",
+    "cpus": 1,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "memoryMB": 3992,
+    "platform": "linux 6.18.44-fc-v880",
+    "note": "All services, the load generator and the database run on this one machine, so results are pessimistic compared with separate hosts."
+  },
+  "scenario": "QAS-1 Live search (also T-6: 500 concurrent users)",
+  "target": "95% of searches under 1 s and 99% under 3 s with 500 concurrent users",
+  "virtualUsers": 500,
+  "thinkTimeMs": "800-1200",
+  "measuredSeconds": 20,
+  "requests": 9946,
+  "errors": 0,
+  "throughputPerSec": 497,
+  "latencyMs": {
+    "p50": 2,
+    "p95": 17,
+    "p99": 55,
+    "max": 110
+  },
+  "met": {
+    "p95Under1s": true,
+    "p99Under3s": true,
+    "noErrors": true
+  }
+}

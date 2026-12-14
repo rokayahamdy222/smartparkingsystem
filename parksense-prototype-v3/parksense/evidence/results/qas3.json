@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-11-27T20:22:02.312Z",
+  "machine": {
+    "node": "v22.23.5",
+    "cpus": 1,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "memoryMB": 3992,
+    "platform": "linux 6.18.44-fc-v880",
+    "note": "All services, the load generator and the database run on this one machine, so results are pessimistic compared with separate hosts."
+  },
+  "scenario": "QAS-3 Service failure",
+  "target": "recovery within 30 s; 0 confirmed reservations lost; booking availability stays high",
+  "virtualUsers": 100,
+  "killedReplicaAtMs": 8008,
+  "restartedAtMs": 20046,
+  "phases": {
+    "before": {
+      "requests": 1239,
+      "errors": 0,
+      "p95Ms": 1401
+    },
+    "afterKillWhileOneReplica": {
+      "requests": 2520,
+      "errors": 0,
+      "p95Ms": 440
+    },
+    "afterRestart": {
+      "requests": 2156,
+      "errors": 0,
+      "p95Ms": 582
+    }
+  },
+  "totalRequests": 5915,
+  "requestsFailedAfterKill": 0,
+  "recoveryMs": 0,
+  "availabilityAfterKillPercent": 100,
+  "confirmedByClients": 5116,
+  "confirmedInDatabase": 5116,
+  "confirmedLost": 0,
+  "gatewayUpstreams": [
+    {
+      "port": 6302,
+      "healthy": true,
+      "served": 2660
+    },
+    {
+      "port": 6312,
+      "healthy": true,
+      "served": 3294
+    }
+  ],
+  "met": {
+    "recoveryWithin30s": true,
+    "zeroLost": true
+  }
+}

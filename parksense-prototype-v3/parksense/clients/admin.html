@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkSense - Admin dashboard</title>
+<style>body{font-family:Arial,sans-serif;max-width:820px;margin:0 auto;padding:12px;color:#1f2933}h1{color:#1F3A5F}button{padding:6px 12px;margin:2px}.card{border:1px solid #ccd;border-radius:6px;padding:8px;margin:6px 0}
+.grid{display:flex;flex-wrap:wrap;gap:6px}.spot{width:76px;padding:8px 0;text-align:center;border-radius:4px;color:#fff;font-size:12px;cursor:pointer}.FREE{background:#2e7d32}.OCCUPIED{background:#c62828}.UNKNOWN{background:#8d6e63}.OUT_OF_SERVICE{background:#555}#msg{padding:8px;background:#eef;border-radius:4px}.alert{color:#b71c1c;font-weight:bold}input{padding:5px;margin:2px}</style></head><body>
+<h1>ParkSense - Admin dashboard</h1><div id="msg">Log in with email, password and the 6-digit TOTP code (T-3).</div>
+<div id="login" class="card"><form onsubmit="login();return false" autocomplete="off"><input id="em" value="operator@parksense.test" autocomplete="off"><input id="pw" type="password" value="Operator#123" autocomplete="new-password"><input id="otp" placeholder="6-digit code" size="10" autocomplete="off" inputmode="numeric"><button type="submit">Log in</button></form>
+<p style="font-size:13px;color:#556">Fill the demo account: <a href="#" onclick="demo('admin');return false">admin</a> | <a href="#" onclick="demo('operator');return false">operator</a>. The 6-digit code changes every 30 seconds. Get a fresh one by running <b>npm run totp</b> in the terminal, then type it quickly. Use the English keyboard.</p></div>
+<div id="dash" hidden><div class="card">Lot: <select id="lot" onchange="load()"><option>CAIRO-DT</option><option>NASR-CITY</option><option>MAADI</option></select> <span id="counts"></span></div>
+<div id="admin-mgmt" class="card" hidden><b>Admin: Lot & Pricing Management (FR-11)</b><div style="margin-top:6px"><input id="new-lot-id" placeholder="Lot ID (e.g. HELIOPOLIS)" size="18"><input id="new-lot-name" placeholder="Lot Name" size="18"><input id="new-lot-rate" type="number" placeholder="Rate EGP/h" value="25" style="width:100px"><input id="new-lot-spots" type="number" placeholder="Spots" value="8" style="width:70px"><button type="button" onclick="createLot()">Create Lot</button></div><div style="margin-top:6px"><select id="price-lot"><option>CAIRO-DT</option><option>NASR-CITY</option><option>MAADI</option></select><input id="price-val" type="number" placeholder="New rate EGP/h" value="30" style="width:120px"><button type="button" onclick="updatePricing()">Update Pricing</button><span id="mgmt-msg" style="margin-left:8px;font-size:13px"></span></div></div>
+<div class="card"><b>Alerts</b><div id="alerts">none</div></div><div class="card"><b>Spots</b> (click a spot to toggle out of service)<div class="grid" id="spots"></div></div></div>
+<script>
+function demo(w){ $('em').value = w + '@parksense.test'; $('pw').value = w === 'admin' ? 'Admin#123' : 'Operator#123'; $('otp').focus(); }
+let token; const $ = (i) => document.getElementById(i); const say = (t) => ($('msg').textContent = t);
+async function api(m, p, body) { const r = await fetch(p, { method: m, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: body ? JSON.stringify(body) : undefined }); return { s: r.status, b: await r.json().catch(() => ({})) }; }
+async function login() { const r = await fetch('/auth/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('em').value, password: $('pw').value, totp: $('otp').value }) }); const b = await r.json(); if (r.status !== 200) return say('Login failed: ' + (b.error && b.error.message)); token = b.token; $('login').hidden = true; $('dash').hidden = false; applyRoleUI(b.role); say('Logged in as ' + b.role); load(); setInterval(load, 2000); }
+async function load() { const r = await api('GET', `/admin/lots/${$('lot').value}/dashboard`); if (r.s !== 200) return say('Error ' + r.s); const d = r.b;
+  $('counts').textContent = `total ${d.total} | free ${d.free} | occupied ${d.occupied} | unknown ${d.unknown} | out of service ${d.outOfService} | confirmed ${d.confirmedReservations} | pending payment ${d.pendingPayments}`;
+  $('alerts').innerHTML = d.alerts.length ? d.alerts.map((a) => `<div class="alert">${a.alert}: ${a.spotId}</div>`).join('') : 'none';
+  $('spots').innerHTML = ''; d.spots.forEach((s) => { const e = document.createElement('div'); e.className = 'spot ' + s.status; e.textContent = s.label + ' ' + s.status.toLowerCase().replace(/_/g, ' '); e.onclick = async () => { await api('POST', `/admin/spots/${s.id}/override`, { status: s.status === 'OUT_OF_SERVICE' ? 'FREE' : 'OUT_OF_SERVICE' }); load(); }; $('spots').appendChild(e); }); }
+
+let currentRole = null;
+function applyRoleUI(role) {
+  currentRole = role;
+  $('admin-mgmt').hidden = role !== 'admin';
+}
+async function createLot() {
+  const id = $('new-lot-id').value.trim().toUpperCase(), name = $('new-lot-name').value.trim(), ratePerHour = Number($('new-lot-rate').value), spotCount = Number($('new-lot-spots').value);
+  const r = await api('POST', '/admin/lots', { id, name: name || id, lat: 30.08, lng: 31.32, ratePerHour, spotCount });
+  $('mgmt-msg').textContent = r.s === 201 ? ('Created lot ' + id) : ('Error ' + r.s + ': ' + (r.b.error && r.b.error.message || ''));
+  if (r.s === 201) {
+    for (const sel of [$('lot'), $('price-lot')]) {
+      if (![...sel.options].some((o) => o.value === id)) {
+        const opt = document.createElement('option'); opt.value = id; opt.textContent = id; sel.appendChild(opt);
+      }
+    }
+    $('lot').value = id; load();
+  }
+}
+async function updatePricing() {
+  const lotId = $('price-lot').value, ratePerHour = Number($('price-val').value);
+  const r = await api('PUT', `/admin/lots/${lotId}/pricing`, { ratePerHour });
+  $('mgmt-msg').textContent = r.s === 200 ? (`Updated ${lotId} rate to ${ratePerHour} EGP/h`) : ('Error ' + r.s + ': ' + (r.b.error && r.b.error.message || ''));
+}
+
+</script></body></html>

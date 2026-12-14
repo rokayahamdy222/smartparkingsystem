@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: UC-01..UC-08 core flow: register, search, reserve+pay, availability and notification update
+ok 1 - UC-01..UC-08 core flow: register, search, reserve+pay, availability and notification update
+  ---
+  duration_ms: 1021.450399
+  type: 'test'
+  ...
+# Subtest: QAS-2: 20 simultaneous requests for the same spot give exactly one reservation
+ok 2 - QAS-2: 20 simultaneous requests for the same spot give exactly one reservation
+  ---
+  duration_ms: 117.676182
+  type: 'test'
+  ...
+# Subtest: QAS-5: authentication, roles and resource-level authorization
+ok 3 - QAS-5: authentication, roles and resource-level authorization
+  ---
+  duration_ms: 88.699926
+  type: 'test'
+  ...
+# Subtest: T-7: payment outage keeps the spot held, breaker fails fast, retry succeeds after recovery
+ok 4 - T-7: payment outage keeps the spot held, breaker fails fast, retry succeeds after recovery
+  ---
+  duration_ms: 1044.474569
+  type: 'test'
+  ...
+# Subtest: ADR-003: an unpaid hold expires and the spot is released
+ok 5 - ADR-003: an unpaid hold expires and the spot is released
+  ---
+  duration_ms: 2411.943021
+  type: 'test'
+  ...
+# Subtest: UC-10/UC-11: operator override blocks booking, admin changes pricing, admin creates a lot without code change (T-9)
+ok 6 - UC-10/UC-11: operator override blocks booking, admin changes pricing, admin creates a lot without code change (T-9)
+  ---
+  duration_ms: 143.725582
+  type: 'test'
+  ...
+# Subtest: Validation and error format
+ok 7 - Validation and error format
+  ---
+  duration_ms: 10.216151
+  type: 'test'
+  ...
+# Subtest: Broker: acknowledged messages leave the queues and nothing is dead-lettered
+ok 8 - Broker: acknowledged messages leave the queues and nothing is dead-lettered
+  ---
+  duration_ms: 501.809422
+  type: 'test'
+  ...
+# Subtest: QAS-4: a silent sensor is flagged UNKNOWN, cannot be booked, admin is alerted, other spots keep working, spot recovers
+ok 9 - QAS-4: a silent sensor is flagged UNKNOWN, cannot be booked, admin is alerted, other spots keep working, spot recovers
+  ---
+  duration_ms: 2092.752544
+  type: 'test'
+  ...
+# Subtest: A MALFUNCTIONING sensor is flagged immediately
+ok 10 - A MALFUNCTIONING sensor is flagged immediately
+  ---
+  duration_ms: 128.625726
+  type: 'test'
+  ...
+# Subtest: JWT: valid token verifies, tampered or expired token is rejected
+ok 11 - JWT: valid token verifies, tampered or expired token is rejected
+  ---
+  duration_ms: 1.826465
+  type: 'test'
+  ...
+# Subtest: TOTP matches the RFC 6238 test vector and rejects wrong codes
+ok 12 - TOTP matches the RFC 6238 test vector and rejects wrong codes
+  ---
+  duration_ms: 0.674789
+  type: 'test'
+  ...
+# Subtest: Circuit breaker opens after 5 failures, fails fast, and closes again after a success (half-open)
+ok 13 - Circuit breaker opens after 5 failures, fails fast, and closes again after a success (half-open)
+  ---
+  duration_ms: 71.209929
+  type: 'test'
+  ...
+# Subtest: Retry retries only retryable errors and gives up after the limit
+ok 14 - Retry retries only retryable errors and gives up after the limit
+  ---
+  duration_ms: 8.64229
+  type: 'test'
+  ...
+# Subtest: Pricing policy: hourly rate, rounded up to 15 minutes
+ok 15 - Pricing policy: hourly rate, rounded up to 15 minutes
+  ---
+  duration_ms: 0.41246
+  type: 'test'
+  ...
+# Subtest: Allocation policy: UNKNOWN and OUT_OF_SERVICE spots cannot be booked
+ok 16 - Allocation policy: UNKNOWN and OUT_OF_SERVICE spots cannot be booked
+  ---
+  duration_ms: 0.553041
+  type: 'test'
+  ...
+# Subtest: Architecture conformance: real code has no violations
+ok 17 - Architecture conformance: real code has no violations
+  ---
+  duration_ms: 8.88195
+  type: 'test'
+  ...
+# Subtest: Architecture conformance: the checker detects violations (negative tests)
+ok 18 - Architecture conformance: the checker detects violations (negative tests)
+  ---
+  duration_ms: 2.634321
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8993.292085

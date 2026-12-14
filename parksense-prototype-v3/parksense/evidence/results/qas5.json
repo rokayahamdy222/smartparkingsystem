@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-11-27T20:12:09.932Z",
+  "machine": {
+    "node": "v22.23.5",
+    "cpus": 1,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "memoryMB": 3992,
+    "platform": "linux 6.18.44-fc-v880",
+    "note": "All services, the load generator and the database run on this one machine, so results are pessimistic compared with separate hosts."
+  },
+  "scenario": "QAS-5 Access control",
+  "target": "100% of 50 unauthorized requests return 401/403; audit log entry within 5 s; 0 card numbers found in a database scan",
+  "unauthorizedRequests": 50,
+  "rejected401or403": 50,
+  "byKind": {
+    "no token": {
+      "sent": 10,
+      "rejected": 10
+    },
+    "forged token (admin role, wrong key)": {
+      "sent": 10,
+      "rejected": 10
+    },
+    "expired token": {
+      "sent": 10,
+      "rejected": 10
+    },
+    "driver calls admin endpoint": {
+      "sent": 10,
+      "rejected": 10
+    },
+    "driver reads another driver's reservation": {
+      "sent": 10,
+      "rejected": 10
+    }
+  },
+  "newAuditEntries": 50,
+  "auditCompleteWithinMs": 255,
+  "databaseScan": {
+    "textCellsScanned": 278,
+    "luhnValidCardNumbers": 0,
+    "sentTestCardNumberFound": 0
+  },
+  "met": {
+    "allRejected": true,
+    "auditWithin5s": true,
+    "noCardNumbers": true
+  }
+}

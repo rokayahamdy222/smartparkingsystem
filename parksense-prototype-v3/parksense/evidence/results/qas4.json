@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-11-27T20:11:37.965Z",
+  "machine": {
+    "node": "v22.23.5",
+    "cpus": 1,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "memoryMB": 3992,
+    "platform": "linux 6.18.44-fc-v880",
+    "note": "All services, the load generator and the database run on this one machine, so results are pessimistic compared with separate hosts."
+  },
+  "scenario": "QAS-4 Sensor failure",
+  "target": "flagged within 30 s; admin alerted within 60 s; 0 bookings on a flagged spot; other spots still update within 2 s",
+  "timing": {
+    "heartbeatMs": 10000,
+    "faultAfterMs": 20000,
+    "scanMs": 5000
+  },
+  "trials": [
+    {
+      "spot": "EV4-S001",
+      "flaggedUnknownAfterMs": 20912,
+      "adminAlertAfterMs": 20911,
+      "bookingStatus": 422,
+      "bookingCode": "SPOT_UNKNOWN_STATE"
+    },
+    {
+      "spot": "EV4-S002",
+      "flaggedUnknownAfterMs": 19212,
+      "adminAlertAfterMs": 19211,
+      "bookingStatus": 422,
+      "bookingCode": "SPOT_UNKNOWN_STATE"
+    },
+    {
+      "spot": "EV4-S003",
+      "flaggedUnknownAfterMs": 17511,
+      "adminAlertAfterMs": 17510,
+      "bookingStatus": 422,
+      "bookingCode": "SPOT_UNKNOWN_STATE"
+    },
+    {
+      "spot": "EV4-S004",
+      "flaggedUnknownAfterMs": 15811,
+      "adminAlertAfterMs": 15810,
+      "bookingStatus": 422,
+      "bookingCode": "SPOT_UNKNOWN_STATE"
+    },
+    {
+      "spot": "EV4-S005",
+      "flaggedUnknownAfterMs": 14111,
+      "adminAlertAfterMs": 14110,
+      "bookingStatus": 422,
+      "bookingCode": "SPOT_UNKNOWN_STATE"
+    },
+    {
+      "spot": "EV4-S006",
+      "flaggedUnknownAfterMs": 12412,
+      "adminAlertAfterMs": 12411,
+      "bookingStatus": 422,
+      "bookingCode": "SPOT_UNKNOWN_STATE"
+    }
+  ],
+  "healthySpotUpdateLatencyMs": {
+    "samples": 30,
+    "p50": 21,
+    "p95": 26,
+    "max": 26
+  },
+  "dashboardAlerts": 6,
+  "flaggedMs": {
+    "min": 12412,
+    "max": 20912
+  },
+  "alertMs": {
+    "min": 12411,
+    "max": 20911
+  },
+  "met": {
+    "allFlaggedWithin30s": true,
+    "allAlertedWithin60s": true,
+    "zeroBookingsOnFlaggedSpots": true,
+    "healthySpotsWithin2s": true
+  }
+}

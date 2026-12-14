@@ -1,0 +1,2 @@
+Architecture check: 34 files, 101 dependencies, 8 rules
+PASSED (0 violations)

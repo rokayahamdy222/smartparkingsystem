@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-11-29T13:36:38.662Z",
+  "machine": {
+    "node": "v22.23.5",
+    "cpus": 1,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "memoryMB": 3992,
+    "platform": "linux 6.18.44-fc-v880",
+    "note": "All services, the load generator and the database run on this one machine, so results are pessimistic compared with separate hosts."
+  },
+  "scenario": "QAS-6 Replace payment provider",
+  "target": "done in 5 person-days or less; only the payment adapter changes; all regression tests pass",
+  "change": {
+    "filesAdded": [
+      "services/payment/adapters/altGatewayAdapter.js"
+    ],
+    "filesChanged": [
+      "services/payment/adapters/index.js"
+    ],
+    "linesInNewAdapter": 11,
+    "linesChangedInRegistry": 1,
+    "filesChangedOutsidePaymentAdapters": 0
+  },
+  "architectureCheckAfterChange": "PASSED",
+  "regressionWithNewProvider": {
+    "adapterEnv": "PAYMENT_ADAPTER=alt",
+    "testsPassed": 16,
+    "testsFailed": 0
+  },
+  "effortNote": "The script applies the change in seconds. A person also needs time to read the provider documentation and write contract tests; the team should time the manual exercise and report it (see README).",
+  "met": {
+    "onlyAdapterChanged": true,
+    "regressionPassed": true
+  }
+}

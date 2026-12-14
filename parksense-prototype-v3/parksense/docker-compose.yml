@@ -1,0 +1,7 @@
+# NOT TESTED in the authoring environment (no Docker available there).
+# One container runs all ParkSense processes; the supported way to run the prototype is `npm start`.
+services:
+  parksense:
+    build: .
+    ports: ["3080:3080"]
+    volumes: ["./data:/app/data"]

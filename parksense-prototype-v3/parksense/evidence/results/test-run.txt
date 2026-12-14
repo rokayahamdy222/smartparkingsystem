@@ -1,0 +1,18 @@
+ok 1 - UC-01..UC-08 core flow: register, search, reserve+pay, availability and notification update
+ok 2 - QAS-2: 20 simultaneous requests for the same spot give exactly one reservation
+ok 3 - QAS-5: authentication, roles and resource-level authorization
+ok 4 - T-7: payment outage keeps the spot held, breaker fails fast, retry succeeds after recovery
+ok 5 - ADR-003: an unpaid hold expires and the spot is released
+ok 6 - UC-10/UC-11: operator override blocks booking, admin changes pricing, admin creates a lot without code change (T-9)
+ok 7 - Validation and error format
+ok 8 - Broker: acknowledged messages leave the queues and nothing is dead-lettered
+ok 9 - QAS-4: a silent sensor is flagged UNKNOWN, cannot be booked, admin is alerted, other spots keep working, spot recovers
+ok 10 - A MALFUNCTIONING sensor is flagged immediately
+ok 11 - JWT: valid token verifies, tampered or expired token is rejected
+ok 12 - TOTP matches the RFC 6238 test vector and rejects wrong codes
+ok 13 - Circuit breaker opens after 5 failures, fails fast, and closes again after a success (half-open)
+ok 14 - Retry retries only retryable errors and gives up after the limit
+ok 15 - Pricing policy: hourly rate, rounded up to 15 minutes
+ok 16 - Allocation policy: UNKNOWN and OUT_OF_SERVICE spots cannot be booked
+ok 17 - Architecture conformance: real code has no violations
+ok 18 - Architecture conformance: the checker detects violations (negative tests)

@@ -1,0 +1,21 @@
+{
+  "name": "parksense-prototype",
+  "version": "1.0.0",
+  "description": "ParkSense - Milestone 3 architectural prototype (Node.js 22, no npm dependencies)",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node start.js",
+    "start:nosim": "node start.js --no-sim",
+    "test": "node --test --test-concurrency=1 tests/unit.test.js tests/integration.test.js tests/sensor.test.js",
+    "totp": "node tools/totp.js",
+    "check:arch": "node tools/check-architecture.js",
+    "evidence:qas2": "node evidence/qas2-double-booking.js",
+    "evidence:qas3": "node evidence/qas3-failover.js",
+    "evidence:qas4": "node evidence/qas4-sensor-failure.js",
+    "evidence:qas5": "node evidence/qas5-security.js",
+    "evidence:qas6": "node evidence/qas6-modifiability.js",
+    "evidence:qas7": "node evidence/qas7-throughput.js",
+    "evidence:all": "node evidence/run-all.js"
+  }
+}
